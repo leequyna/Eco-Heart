@@ -1,0 +1,188 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco-Heart | Dự án</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+    <script src="/_sdk/element_sdk.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">💚</span> <span id="site-name">Eco-Heart</span>
+            </div>
+            <nav>
+                <a href="index.html">🏡 Trang chủ</a>
+                <a href="blog.html">📰 Blog</a>
+
+                <div class="dropdown">
+                    <a href="projects.html" class="dropdown-btn">📰 Dự án</a>
+                    <div class="dropdown-content">
+                        <a href="projects.html">Dự án</a>
+                        <a href="projects.html">Cuộc thi</a>
+                        <a href="projects.html">Chương trình/ Quỹ</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="projects-container">
+        <main class="projects-page">
+
+            <h1 class="projects-title">📁 Dự án</h1>
+
+            <div class="project-filters">
+                <button class="filter-btn active" data-type="all">Tất cả</button>
+                <button class="filter-btn" data-type="project">Dự án</button>
+                <button class="filter-btn" data-type="contest">Cuộc thi</button>
+                <button class="filter-btn" data-type="fund">Chương trình / Quỹ</button>
+            </div>
+
+            <div class="projects-content">
+
+                <div id="project-list" class="project-grid">
+                    </div>
+
+                <div id="pagination" class="pagination">
+                    </div>
+
+            </div>
+
+        </main>
+    </section>
+
+    <script>
+        // Dữ liệu projects
+        const projectsData = [
+            {
+                id: 1,
+                type: 'project',
+                title: 'Chiến dịch Our Ocean is not home for plastic',
+                description: 'Thúc đẩy nỗ lực giảm thiểu rác nhựa đại dương khi mà 🌊[ "BÃI DỪA" KHÔNG CHỈ CÓ DỪA ]',
+                image: 'https://i.ytimg.com/vi/AonWE04O6WY/maxresdefault.jpg',
+                link: null,
+                external_url: 'https://greenhub.org.vn/thuc-day-no-luc-giam-thieu-rac-nhua-dai-duong'
+            },
+            {
+                id: 2,
+                type: 'contest',
+                title: 'Cuộc thi sáng tạo sản phẩm tái chế bảo vệ môi trường',
+                description: 'Nhằm hưởng ứng Ngày môi trường thế giới 5/6, hưởng ứng phong trào “Tuổi trẻ sáng tạo” và “Chống rác thải nhựa” sở TN&MT và đoàn TNCS HCM đã ban hành kế hoạch phối hợp tổ chức Cuộc thi sáng tạo sản phẩm tái chế bảo vệ môi trường ',
+                image: 'https://moitruongbinhduong.gov.vn/upload/images/T2205_4_1.png',
+                link: null,
+                external_url: 'https://moitruongbinhduong.gov.vn/tin-tuc/to-chuc-cuoc-thi-sang-tao-san-pham-tai-che-bao-ve-moi-truong-trong-doan-vien-thanh-nien-tinh-binh-duong-nam-2022-voi-chu-de-suc-song-moi-tu-vat-lieu-phe-thai-12981.html'
+            },
+            {
+                id: 3,
+                type: 'fund',
+                title: 'Tổ chức phi lợi nhuận WILDACT – HÀNH ĐỘNG VÌ ĐỘNG VẬT HOANG DÃ',
+                description: 'Được thành lập vào năm 2015, WildAct là một tổ chức phi lợi nhuận với cam kết bảo vệ và bảo tồn động vật hoang dã tại Việt Nam. Kiên định với sứ mệnh “Nâng cao năng lực cho cộng đồng và thúc đẩy hoạt động bảo tồn mang tính bền vững, sáng tạo”, WildAct không chỉ nỗ lực bảo vệ thiên nhiên mà còn đặt con người làm trọng tâm nhằm tạo ra những thay đổi lâu dài.',
+                image: 'https://wildact-vn.org/wp-content/uploads/2025/03/LOGO-FINAL.svg',
+                link: null, 
+                external_url: 'https://wildact-vn.org/'
+            },
+                        {
+                id: 4,
+                type: 'fund',
+                title: 'Sáng Kiến Làm Sạch Đại Dương',
+                description: 'Tham gia nỗ lực toàn cầu để loại bỏ nhựa khỏi đại dương của chúng ta. Dự án này kết hợp công nghệ và hành động cộng đồng để bảo vệ sinh vật biển và phục hồi sức khỏe đại dương.',
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/The_Ocean_Cleanup_logo.svg/1200px-The_Ocean_Cleanup_logo.svg.png',
+                link: null, 
+                external_url: 'https://theoceancleanup.com//'
+            },
+                        {
+                id: 5,
+                type: 'contest',
+                title: 'Cuộc thi sáng tạo công trình - tác phẩm tái chế',
+                description: 'Cuộc thi sáng tạo công trình - tác phẩm tái chế tại cộng đồng cư dân Ecopark cũng nằm trong chuỗi hoạt động ý nghĩa của chiến dịch Zero Waste, được phát động nhằm thay đổi hành động, tâm lý, hành vi tiêu dùng của cư dân để hạn chế rác thải, hạn chế sử dụng túi nilon và chai nhựa cũng như các chế phẩm khác gây tổn hại đến môi trường. Các ý tưởng được hiện thực hóa dưới dạng công trình - sản phẩm thiết kế tái chế từ đồ dùng cũ, từ nilon, chai nhựa, ống hút, hộp sữa chua…. thân thiện với môi trường.',
+                image: 'https://ecopark.com.vn/uploads/products/summernote-attachments/1090/content-attachments/the-le-cuoc-thi-sang-tao-cong-trinh-tac-pham-tai-che-cd74d4eae054835c84f2d3d83cbe4ed4.jpg',
+                link: null,
+                external_url: 'https://ecopark.com.vn/the-le-cuoc-thi-sang-tao-cong-trinh-tac-pham-tai-che-n3187.html'
+            },
+
+        ];
+
+               const projectListElement = document.getElementById('project-list');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function getTypeDetails(type) {
+            switch (type) {
+                case 'project':
+                    return { text: 'Dự án', class: 'tag-project' };
+                case 'contest':
+                    return { text: 'Cuộc thi', class: 'tag-contest' };
+                case 'fund':
+                    return { text: 'Chương trình / Quỹ', class: 'tag-fund' };
+                default:
+                    return { text: 'Khác', class: '' };
+            }
+        }
+
+        function createProjectCard(project) {
+            const { text: tagText, class: tagClass } = getTypeDetails(project.type);
+            const wrapperTag = (project.type === 'project' || project.type === 'contest') && project.link ? 'a' : 'div';
+            const linkAttributes = wrapperTag === 'a' ? `href="${project.link}"` : '';
+
+            const cardHTML = `
+                <${wrapperTag} class="project-card" ${linkAttributes}>
+                    <div class="card-content">
+                        <div class="project-image-container">
+                            <img src="${project.image}" alt="${project.title}" class="project-image">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tag ${tagClass}">${tagText}</span>
+                            <h3 class="project-title-link">${project.title}</h3>
+                            <p class="project-description">${project.description}</p>
+                            ${project.external_url ? 
+                                `<a href="${project.external_url}" target="_blank" class="project-external-link" onclick="event.stopPropagation();">
+                                    Xem Website
+                                </a>` 
+                                : ''}
+                        </div>
+                    </div>
+                </${wrapperTag}>
+            `;
+            return cardHTML;
+        }
+
+        function displayProjects(filterType) {
+            const filteredProjects = filterType === 'all'
+                ? projectsData
+                : projectsData.filter(p => p.type === filterType);
+
+            projectListElement.innerHTML = filteredProjects.map(createProjectCard).join('');
+        }
+
+        // Xử lý sự kiện khi bấm nút lọc
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+
+                const filterType = this.getAttribute('data-type');
+                displayProjects(filterType);
+            });
+        });
+
+        displayProjects('all');
+    </script>
+
+    <footer>
+        <div class="footer-content">
+            <p id="footer-copyright">© 2025 Eco-Heart. </p>
+            <p><span class="footer-icon">📧</span> <span id="footer-contact">contact@eco-heart.com</span> </p>
+            <p>Made by Lê Quỳnh Anh with 💚</p>
+        </div>
+    </footer>
+
+    <!-- Gemini Chatbot -->
+    <script src="gemini-config.js"></script>
+    <script src="gemini-chatbot.js"></script>
+</body>
+</html>

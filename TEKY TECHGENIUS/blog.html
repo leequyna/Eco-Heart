@@ -1,0 +1,154 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Heart | Blog</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+    
+    </head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">💚</span> <span id="site-name">Eco-Heart</span>
+            </div>
+            <nav>
+                <a href="index.html">🏡 Trang chủ</a>
+                <a href="blog.html">📰 Blog</a>
+
+                <div class="dropdown">
+                    <a href="projects.html" class="dropdown-btn">📁 Dự án</a>
+
+                    <div class="dropdown-content">
+                        <a href="projects.html">Dự án</a>
+                        <a href="projects.html">Cuộc thi</a>
+                        <a href="projects.html">Chương trình/ Quỹ</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="blog-page">
+
+ <body>
+    <section class="blog-container">
+        <h1 class="blog-title">📰 Bài viết</h1>
+
+        <div class="blog-tabs">
+            <button class="filter-btn active" data-sort="latest">Mới nhất</button>
+        </div>
+
+        <div class="blog-content-wrapper">
+            <div id="post-list" class="blog-grid">
+            </div>
+
+            <div id="pagination" class="pagination">
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const postsData = [
+            {
+                id: 1,
+                title: 'BẠN CÓ BIẾT? TÁI CHẾ GIẤY MANG LẠI LỢI ÍCH RẤT LỚN CHO MÔI TRƯỜNG!',
+                description: 'Việc xử lý các loại giấy đã qua sử dụng luôn là vấn đề nhận được nhiều sự quan tâm. Nhờ vào sự sáng tạo và tiến bộ không ngừng của con người trong việc bảo vệ môi trường, tái chế giấy đã trở thành phương pháp vô cùng hữu ích bằng nhiều hoạt động thú vị và bổ ích. Cùng nhau khám phá các bạn nhé!',
+                author: 'Đoàn TNCS HCM',
+                date: '2025-11-20',
+                image: 'https://scontent.fhan14-2.fna.fbcdn.net/v/t39.30808-6/476447095_954850910166861_6043967252677821627_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_ohc=NeG9ZucujroQ7kNvwEQmLAH&_nc_oc=Admx54QTMvc-3ZcTe2m3C3SfyRvDvnfLBdlq2UyRhsmXgp2y_Eh1vgaI0s0V-a9-MDm5yxZPokA6hD6pjItZEFie&_nc_zt=23&_nc_ht=scontent.fhan14-2.fna&_nc_gid=HlIgzXloUJ17kxQiQZlLRQ&oh=00_Afh5wol26LPe5wgnV42P-xdDFe3Vm6G-5eG-1cdyhtiUaw&oe=69264FF3',
+                link: 'post1.html'
+            },
+            {
+                id: 2,
+                title: 'Thực hành 3R để trở thành công dân xanh',
+                description: 'Thực hành 3R đề cập đến ba thuật ngữ thường được sử dụng khi nói về thực hành giảm thiểu rác thải gồm: Tiết giảm (Reduce), Tái sử dụng (Reuse) và Tái chế (Recycle). Trong đó: giảm thiểu (Reduce): là cắt giảm lượng rác mỗi cá nhân tạo ra; Tái sử dụng (Reuse): tìm ra phương án để tái sử dụng rác, không phải vứt bỏ; Tái chế (Recycle): tìm ra phương án mới sử dụng rác để tạo ra những sản phẩm mới phục vụ cho cuộc sống.',
+                author: 'UEH University',
+                date: '2025-11-18',
+                image: 'https://gogreen.ueh.edu.vn/storage/editor/4GACl7zkoRpcVqaDgrPcmrIilXirPPNznjiS3NFb.png',
+                link: 'post2.html'
+            },
+            {
+                id: 3,
+                title: 'BIẾN ĐỔI KHÍ HẬU: những điều bạn cần biết',
+                description: 'Từ lâu, biến đổi khí hậu đã trở thành một bài toán khó mà các hiệp hội quốc tế luôn tìm ra giải pháp.Trong bài viết này hãy cùng Eco-Heart tìm hiểu về nguyên nhân, tác động và giải pháp cho một thực trạng phổ biến hiện nay, đó là biến đổi khí hậu.',
+                author: 'Lê Quỳnh Anh',
+                date: '2025-11-10',
+                image: 'https://api.toploigiai.vn/storage/uploads/bien-doi-khi-hau-la-gi-bien-doi-khi-hau-co-cac-bieu-hien-va-nguyen-nhan-chu-yeu-nao_1',
+                link: 'post3.html',
+            },
+            {
+                id: 4,
+                title: 'Thu thập năng lượng tái tạo tại nhà',
+                description: 'Khám phá những cách tiết kiệm để tích hợp năng lượng mặt trời và gió vào ngôi nhà của bạn, tìm hiểu về chi phí, lợi ích và cách bắt đầu với các giải pháp năng lượng sạch.',
+                author: 'Lê Quỳnh Anh',
+                date: '2025-11-9',
+                image: 'https://tse4.mm.bing.net/th/id/OIP.vAfYUPS1Hkxz1nmMqO6e6wHaE6?rs=1&pid=ImgDetMain&o=7&rm=3',
+                link: 'post4.html',
+            },
+            {
+                id: 5,
+                title: '10 Cách đơn giản để giảm rác thải nhựa',
+                description: 'Khám phá những thói quen hàng ngày đơn giản có thể giảm đáng kể lượng nhựa bạn sử dụng. Từ túi tái sử dụng đến các giải pháp thay thế bền vững, hãy học cách những thay đổi nhỏ tạo nên tác động lớn.',
+                author: 'Lê Quỳnh Anh',
+                date: '2025-11-1',
+                image: 'https://tse1.mm.bing.net/th/id/OIP.CnYMMju-swmmou_ZVKlG3AHaEy?rs=1&pid=ImgDetMain&o=7&rm=3',
+                link: 'post5.html',
+            },
+            // Update more..
+        ];
+
+        const postListElement = document.getElementById('post-list');
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('vi-VN', {
+                year: 'numeric', month: '2-digit', day: '2-digit'
+            });
+        }
+
+        function createPostCard(post) {
+            const formattedDate = formatDate(post.date);
+            return `
+                <a href="${post.link}" class="blog-post">
+                    <img src="${post.image}" alt="${post.title}" class="post-image">
+                    <div class="post-info">
+                        <span class="post-category">Mới nhất</span>
+                        <h3 class="post-title">${post.title}</h3>
+                        <p class="post-summary">${post.description}</p>
+                        <div class="post-meta">
+                            <span>Tác giả: ${post.author}</span>
+                            <span>Ngày: ${formattedDate}</span>
+                        </div>
+                    </div>
+                </a>
+            `;
+        }
+
+        function displayPosts() {
+            postListElement.innerHTML = postsData.map(createPostCard).join('');
+        }
+
+        displayPosts();
+    </script>
+</body>
+
+
+    <footer>
+        <div class="footer-content">
+            <p id="footer-copyright">© 2025 Eco-Heart.</p>
+            <p><span class="footer-icon">📧</span> <span id="footer-contact">contact@eco-heart.com</span></p>
+            <p>Made by Lê Quỳnh Anh with 💚</p>
+        </div>
+    </footer>
+
+    <script src="blog.js"></script>
+    <!-- Gemini Chatbot -->
+    <script src="gemini-config.js"></script>
+    <script src="gemini-chatbot.js"></script>
+</body>
+</html>

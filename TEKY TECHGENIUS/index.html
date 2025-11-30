@@ -1,0 +1,153 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Heart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+    <script src="/_sdk/element_sdk.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js"></script>
+    <!-- Gemini Chatbot - Load config trước, sau đó load chatbot -->
+    <script src="gemini-config.js"></script>
+    <script src="gemini-chatbot.js"></script>
+
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">💚</span> <span id="site-name">Eco-Heart</span>
+            </div>
+            <nav>
+                <a href="index.html">🏡 Trang chủ</a>
+                <a href="blog.html">📰 Blog</a>
+
+                <div class="dropdown">
+                    <a href="projects.html" class="dropdown-btn">📁 Dự án</a>
+
+                    <div class="dropdown-content">
+                        <a href="projects.html">Dự án</a>
+                        <a href="projects.html">Cuộc thi</a>
+                        <a href="projects.html">Chương trình/ Quỹ</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-icon">
+                    ☘
+                </div>
+                <h1 id="hero-tagline">CÙNG CHUNG TAY XÂY DỰNG HÀNH TINH XANH</h1>
+                <p id="hero-subtitle">Đến với Eco-Heart©, bạn sẽ được tìm hiểu những kiến thức vô cùng thú vị về môi trường sống của chúng ta, từ đó giúp mọi người nhận thức rõ những thực trạng hiện nay và cùng hành động để góp phần bảo vệ môi trường. Eco-Heart© còn là nơi tổng hợp những chương trình vì môi trường cũng như các dự án thiết thực đến cho mọi người.  </p>
+            </div>
+        </section>
+        <section id="blog">
+            <h2><span class="section-icon">📰</span> Blog</h2>
+            <div class="blog-tabs">
+                <button class="tab-button active" onclick="switchTab('newest')">✨ Mới nhất</button> <button class="tab-button" onclick="switchTab('popular')">🔥 Phổ biến nhất</button>
+            </div>
+            <div id="newest-tab" class="tab-content active">
+                <div class="card-grid">
+                    <div class="card">
+                        <span class="card-icon">♻️</span>
+                        <h3>10 Cách đơn giản để giảm rác thải nhựa</h3>
+                        <p>Khám phá những thói quen hàng ngày đơn giản có thể giảm đáng kể lượng nhựa bạn sử dụng. Từ túi tái sử dụng đến các giải pháp thay thế bền vững, hãy học cách những thay đổi nhỏ tạo nên tác động lớn.</p><a href="post5.html" class="card-link" target="_blank" rel="noopener noreferrer">Đọc thêm →</a>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🌍</span>
+                        <h3>BIẾN ĐỔI KHÍ HẬU: những điều bạn cần biết</h3>
+                        <p>Từ lâu, biến đổi khí hậu đã trở thành một bài toán khó mà các hiệp hội quốc tế luôn tìm ra giải pháp.Trong bài viết này hãy cùng Eco-Heart tìm hiểu về nguyên nhân, tác động và giải pháp cho một thực trạng phổ biến hiện nay, đó là biến đổi khí hậu.</p><a href="post3.html" class="card-link" target="_blank" rel="noopener noreferrer">Đọc thêm →</a>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">☀️</span>
+                        <h3>Thu thập năng lượng tái tạo tại nhà</h3>
+                        <p>Khám phá những cách tiết kiệm để tích hợp năng lượng mặt trời và gió vào ngôi nhà của bạn, tìm hiểu về chi phí, lợi ích và cách bắt đầu với các giải pháp năng lượng sạch.</p><a href="post4.html" class="card-link" target="_blank" rel="noopener noreferrer">Đọc thêm →</a>
+                    </div>
+                </div>
+            </div>
+            <div id="popular-tab" class="tab-content">
+                <div class="card-grid">
+                    <div class="card">
+                        <span class="card-icon">🌍</span>
+                        <h3>BIẾN ĐỔI KHÍ HẬU: những điều bạn cần biết</h3>
+                        <p> Từ lâu, biến đổi khí hậu đã trở thành một bài toán khó mà các hiệp hội quốc tế luôn tìm ra giải pháp.Trong bài viết này hãy cùng Eco-Heart tìm hiểu về nguyên nhân, tác động và giải pháp cho một thực trạng phổ biến hiện nay, đó là biến đổi khí hậu.</p><a href="post3.html" class="card-link" target="_blank" rel="noopener noreferrer">đọc thêm →</a>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">📃</span>
+                        <h3>BẠN CÓ BIẾT? TÁI CHẾ GIẤY MANG LẠI LỢI ÍCH RẤT LỚN CHO MÔI TRƯỜNG!</h3>
+                        <p> Việc xử lý các loại giấy đã qua sử dụng luôn là vấn đề nhận được nhiều sự quan tâm. Nhờ vào sự sáng tạo và tiến bộ không ngừng của con người trong việc bảo vệ môi trường, tái chế giấy đã trở thành phương pháp vô cùng hữu ích bằng nhiều hoạt động thú vị và bổ ích. Cùng nhau khám phá các bạn nhé!</p><a href="post1.html" class="card-link" target="_blank" rel="noopener noreferrer">đọc thêm →</a>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">✨</span>
+                        <h3>Thực hành 3R để trở thành công dân xanh</h3>
+                        <p>Thực hành 3R đề cập đến ba thuật ngữ thường được sử dụng khi nói về thực hành giảm thiểu rác thải gồm: Tiết giảm (Reduce), Tái sử dụng (Reuse) và Tái chế (Recycle). Trong đó: giảm thiểu (Reduce): là cắt giảm lượng rác mỗi cá nhân tạo ra; Tái sử dụng (Reuse): tìm ra phương án để tái sử dụng rác, không phải vứt bỏ; Tái chế (Recycle): tìm ra phương án mới sử dụng rác để tạo ra những sản phẩm mới phục vụ cho cuộc sống.</p><a href="post2.html" class="card-link" target="_blank" rel="noopener noreferrer">đọc thêm →</a>
+                    </div>
+                    <script>
+                        //Script chuyển tab Mới nhất và Phổ biến nhất
+        function switchTab(tabName) {
+        var tabContents = document.getElementsByClassName("tab-content");
+        for (var i = 0; i < tabContents.length; i++) {
+            tabContents[i].classList.remove("active");
+        }
+        var tabButtons = document.getElementsByClassName("tab-button");
+        for (var i = 0; i < tabButtons.length; i++) {
+            tabButtons[i].classList.remove("active");
+        }
+        document.getElementById(tabName + "-tab").classList.add("active");
+        var clickedButton;
+        if (tabName === 'newest') {
+            clickedButton = document.querySelector('.tab-button[onclick="switchTab(\'newest\')"]');
+        } else if (tabName === 'popular') {
+            clickedButton = document.querySelector('.tab-button[onclick="switchTab(\'popular\')"]');
+        }
+        
+        if (clickedButton) {
+            clickedButton.classList.add('active');
+        }
+    }
+                    </script>
+                </div>
+            </div>
+            <a href="blog.html" class="full-width-link">Xem tất cả bài viết ↓ </a>
+        </section>
+
+        <!--Projects-->
+        <section id="projects">
+            <h2><span class="section-icon">📁</span> Dự Án Nổi Bật</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <span class="card-icon">🌊</span>
+                    <h3>Sáng Kiến Làm Sạch Đại Dương</h3>
+                    <p>Tham gia nỗ lực toàn cầu để loại bỏ nhựa khỏi đại dương của chúng ta. Dự án này kết hợp công nghệ và hành động cộng đồng để bảo vệ sinh vật biển và phục hồi sức khỏe đại dương.</p><a href="https://theoceancleanup.com" class="card-link" target="_blank" rel="noopener noreferrer">Tìm hiểu thêm →</a>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🌲</span>
+                    <h3>Chiến Dịch Trồng Rừng</h3>
+                    <p>Giúp trồng hàng triệu cây trên toàn thế giới. Mỗi đóng góp hỗ trợ cộng đồng địa phương và giúp chống biến đổi khí hậu thông qua các hoạt động lâm nghiệp bền vững.</p><a href="https://onetreeplanted.org" class="card-link" target="_blank" rel="noopener noreferrer">Tìm hiểu thêm →</a>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🐝</span>
+                    <h3>Tổ chức phi lợi nhuận WILDACT – HÀNH ĐỘNG VÌ ĐỘNG VẬT HOANG DÃ</h3>
+                    <p>Được thành lập vào năm 2015, WildAct là một tổ chức phi lợi nhuận với cam kết bảo vệ và bảo tồn động vật hoang dã tại Việt Nam. Kiên định với sứ mệnh “Nâng cao năng lực cho cộng đồng và thúc đẩy hoạt động bảo tồn mang tính bền vững, sáng tạo”, WildAct không chỉ nỗ lực bảo vệ thiên nhiên mà còn đặt con người làm trọng tâm nhằm tạo ra những thay đổi lâu dài.</p><a href="https://wildact-vn.org/vi/home-vi/" class="card-link" target="_blank" rel="noopener noreferrer">Tìm hiểu thêm →</a>
+                </div>
+            </div>
+            <a href="projects.html" class="full-width-link">Xem tất cả dự án ↓ </a>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <p id="footer-copyright">© 2025 Eco-Heart. </p>
+            <p><span class="footer-icon">📧</span> <span id="footer-contact">contact@eco-heart.vn</span> <span class="footer-icon">🌿</span></p>
+            <p>Made by Lê Quỳnh Anh with 💚</p>
+        </div>
+    </footer>
+
+    
+</body>
+</html>
